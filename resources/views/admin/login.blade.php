@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="csrf-token" content="{{ csrf_token() }}">
-  <title>{{config('app.name')}} | Log in </title>
+  <title>Sikumbang Jaya Tani | Log in </title>
   <!-- Google Font: Source Sans Pro -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
   <!-- Font Awesome -->
@@ -37,7 +37,7 @@
         <div class="p-2">
           <img src="{{asset('icon.jpg')}}" alt="icon"  width="50%">
         </div>
-      <a href="#" class="h1" style="text-transform:uppercase;">{{config('app.name')}}</a>
+      <a href="#" class="h1" style="text-transform:uppercase;">Sikumbang Jaya Tani</a>
       <div class="navbar">
           <div class="dropdown" href="#" data-target="#lang" data-toggle="dropdown" role="button">
             <div class="d-flex gap-2 align-items-center">

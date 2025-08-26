@@ -2,8 +2,8 @@
   <aside class="main-sidebar bg-blue elevation-4">
     <!-- Brand Logo -->
     <a href="index3.html" class="brand-link">
-      <img src="{{asset('icon.jpg')}}" alt="AdminLTE Logo" class="brand-image img-circle elevation-3" style="opacity: .8">
-      <span class="brand-text font-weight-bold">{{config('app.name')}}</span>
+      <!-- <img src="{{asset('icon.jpg')}}" alt="AdminLTE Logo" class="brand-image img-circle elevation-3" style="opacity: .8"> -->
+      <span class="brand-text font-weight-bold mx-3">Sikumbang Jaya Tani</span>
     </a>
 
     <!-- Sidebar -->
@@ -60,6 +60,7 @@
               </li>
             </ul>
           </li>
+          @if(Auth::user()->role->name === 'super_admin')
           <li class="nav-item">
             <a href="{{route('customer')}}" class="nav-link text-white">
               <i class="nav-icon far fa-user"></i>
@@ -68,6 +69,8 @@
               </p>
             </a>
           </li>
+          @endif
+          @if(Auth::user()->role->name === 'super_admin')
           <li class="nav-item">
             <a href="{{route('supplier')}}" class="nav-link text-white">
               <i class="nav-icon fas fa-shipping-fast"></i>
@@ -76,6 +79,8 @@
               </p>
             </a>
           </li>
+          @endif
+          @if(Auth::user()->role->name === 'super_admin' || Auth::user()->role->name === 'employee')
           <li class="nav-item">
             <a href="javascript:void(0)" class="nav-link text-white">
               <i class="nav-icon fas fa-exchange-alt"></i>
@@ -99,6 +104,8 @@
               </li>
             </ul>
           </li>
+          @endif
+          @if(Auth::user()->role->name === 'super_admin' || Auth::user()->role->name === 'admin')
           <li class="nav-item">
             <a href="javascript:void(0)" class="nav-link text-white">
               <i class="nav-icon fas fa-print"></i>
@@ -128,6 +135,7 @@
               </li>
             </ul>
           </li>
+          @endif
           <li class="nav-header">{{ __("others") }}</li>
           <li class="nav-item">
             <a href="javascript:void(0)" class="nav-link text-white">

@@ -50,24 +50,35 @@ class TransactionInController extends Controller
         }
     }
 
-    public function save(Request $request):JsonResponse
-    {
-        $data = [
-            'user_id'=>$request->user_id,
-            'supplier_id'=>$request->supplier_id,
-            'date_received'=>$request->date_received,
-            'quantity'=>$request->quantity,
-            'invoice_number'=>$request->invoice_number,
-            'item_id'=>$request->item_id
-        ];
-        GoodsIn::create($data);
-        $barang = Item::find($request->item_id);
-        $barang -> active = "true";
-        $barang -> save();
-        return response() -> json([
-            "message"=>__("saved successfully")
-        ]) -> setStatusCode(200);
+    public function save(Request $request): JsonResponse
+{
+    $data = [
+        'user_id'       => $request->user_id,
+        'supplier_id'   => $request->supplier_id,
+        'date_received' => $request->date_received,
+        'quantity'      => $request->quantity,
+        'invoice_number'=> $request->invoice_number,
+        'item_id'       => $request->item_id
+    ];
+
+    // Simpan ke tabel goods_in
+    GoodsIn::create($data);
+
+    // Cari item terkait
+    $barang = Item::find($request->item_id);
+
+    if ($barang) {
+        // Tambah stok sesuai quantity yang masuk
+        $barang->quantity = $barang->quantity + $request->quantity;
+        $barang->active   = true; // atau 1 kalau tipe boolean/tinyint
+        $barang->save();
     }
+
+    return response()->json([
+        "message" => __("saved successfully")
+    ], 200);
+}
+
 
     public function detail(Request $request):JsonResponse
     {

@@ -8,7 +8,7 @@
             <div class="card w-100">
                 <div class="card-header row">
                     <div class="d-flex justify-content-end align-items-center w-100">
-                    @if(Auth::user()->role->name != 'staff')
+                    @if(Auth::user()->role->name === 'super_admin')
                         <button class="btn btn-success" type="button"  data-toggle="modal" data-target="#TambahData" id="modal-button"><i class="fas fa-plus"></i> {{ __("add data") }}</button>
                     @endif
                     </div>
@@ -52,7 +52,7 @@
                                     <th class="border-bottom-0" width="8%">{{ __("no") }}</th>
                                     <th class="border-bottom-0">{{ __("name") }}</th>
                                     <th class="border-bottom-0">{{ __("description") }}</th>
-                                    @if(Auth::user()->role->name != 'staff')
+                                    @if(Auth::user()->role->name === 'super_admin')
                                     <th class="border-bottom-0" width="1%">{{ __("action") }}</th>
                                     @endif
                                 </tr>
@@ -93,7 +93,7 @@
                         return data;
                     }
                 },
-                @if(Auth::user()->role->name != 'staff')
+                @if(Auth::user()->role->name === 'super_admin')
                 {
                     data:'tindakan',
                     name:'tindakan'
